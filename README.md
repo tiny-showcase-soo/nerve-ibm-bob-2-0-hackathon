@@ -14,6 +14,8 @@ Most agents run a task list. nerve runs a graph that remembers.
 
 ![nerve — one living plan for your coding agents](doc/media/banner.svg)
 
+<video src="doc/media/presentation.mp4" controls width="720"></video>
+
 > **Try it in 30 seconds.** Open the [live web demo](https://includecctype.github.io/nerve-ibm-bob-2-0-hackathon/),
 > pick the provided model (6), and type **`/sample`**. Each scenario seeds a task graph, then
 > sends five follow-up prompts that **incrementally re-plan** it — work already running is never
