@@ -96,7 +96,7 @@ unchanged on Granite. (IBM watsonx Orchestrate was out of scope for this build.)
 ## Video
 
 - Start with the problem.
-- AI voice for clarity; video link (fill in).
+- AI voice for clarity; video in this repo ([doc/media/presentation.mp4](../media/presentation.mp4)).
 - Same beats as the slides, demo-driven.
 - **≤ 5 minutes.**
 
