@@ -73,10 +73,11 @@ Three MCP servers covered planning, documentation, design, and the presentation:
 
 The model layer is provider-agnostic: `backend/model/model_client.py` maps a model
 id to a provider. That map includes **IBM watsonx.ai** — model 1 runs IBM Granite
-on watsonx.ai, with credentials read from `WATSONX_API_KEY`,
-`WATSONX_PROJECT_ID`, and `WATSONX_URL`. Because the gateway builds its agents
-with LangChain, the same task graph, tools, scheduler, and prompt pipeline run
-unchanged on Granite. (IBM watsonx Orchestrate was out of scope for this build.)
+on watsonx.ai, with the client-supplied credential formatted as
+`apikey:project_id` (optional `WATSONX_URL` overrides the endpoint). Because the
+gateway builds its agents with LangChain, the same task graph, tools, scheduler,
+and prompt pipeline run unchanged on Granite. (IBM watsonx Orchestrate was out of
+scope for this build.)
 
 ## Slides
 

@@ -20,9 +20,7 @@ Exact commands and files for running, checking, and deploying the project.
 | `WEB_SEARCH_API` | backend (`systemconfig/websearch.py`) | Exa key for `webSearch` / `webFetch` |
 | `NERVE_BACKEND_URL` | CLI (`terminal/src/socket/client.ts`), web (`web/src/terminal/socket/client.ts`) | gateway URL |
 | `WEB_ALLOWED_ORIGINS` | backend (`gateway/config.py`) | comma-separated browser origins allowed to connect; defaults to any (`*`) |
-| `PROVIDED_MODEL_KEY` | backend (`model/model_client.py`) | operator-funded key for model 6 (DeepSeek Flash, web-only); used server-side and never sent to clients |
-| `WATSONX_API_KEY` / `WATSONX_PROJECT_ID` | backend (`model/model_client.py`) | watsonx.ai credentials for model 1 (IBM Granite, operator-funded); used server-side and never sent to clients |
-| `WATSONX_URL` | backend (`model/model_client.py`) | watsonx.ai endpoint (defaults to `https://us-south.ml.cloud.ibm.com`) |
+| `WATSONX_URL` | backend (`model/model_client.py`) | optional watsonx.ai endpoint override for model 1 (defaults to `https://us-south.ml.cloud.ibm.com`); clients send credentials as `apikey:project_id` |
 | `OCI_TENANCY` / `OCI_USER` / `OCI_FINGERPRINT` / `OCI_REGION` | backend (`storage/oci/oci_client.py`) | OCI API-key identity and region |
 | `OCI_KEY_FILE` / `OCI_KEY_CONTENT` | backend (`storage/oci/oci_client.py`) | private key: a mounted PEM path, or inline PEM with `\n` escapes |
 | `OCI_PRIVATE_KEY_PASSPHRASE` | backend (`storage/oci/oci_client.py`) | passphrase for an encrypted private key (optional) |
@@ -125,13 +123,15 @@ cd backend  && uv sync --all-extras && uv run ruff check . && uv run black --che
 
 - **Backend:** any Docker host. Reference deployment:
   `https://nerve-ibm-bob-2-0-hackathon.onrender.com`. Secrets (`WEB_SEARCH_API`,
-  `PROVIDED_MODEL_KEY`, OCI credentials) are injected by the host or Doppler.
+  OCI credentials) are injected by the host or Doppler. Model API keys are
+  supplied by each client and never stored server-side.
 - **CLI:** publish the built `dist/app.js` as `nervous-cli`; `tsup` bakes the
   gateway URL from `NERVE_BACKEND_URL` at build time (default:
   `https://nerve-ibm-bob-2-0-hackathon.onrender.com`). Users install it and run
   `nerve`, overriding the baked URL with `NERVE_BACKEND_URL` at runtime.
 - **Web:** `pnpm build` then upload `web/dist`; `.github/workflows/web-pages.yml`
-  deploys to GitHub Pages on pushes that touch `web/`.
+  deploys to GitHub Pages on pushes that touch `web/`. Enable Pages with the
+  "GitHub Actions" source first (Settings → Pages) or the deploy fails 404.
 
 ## Session cleanup
 

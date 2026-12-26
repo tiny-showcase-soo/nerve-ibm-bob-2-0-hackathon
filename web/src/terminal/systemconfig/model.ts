@@ -1,6 +1,6 @@
 import type { ModelOption } from "../dto/model";
 
-export const PROVIDED_MODEL_ID = 6;
+export const DEFAULT_MODEL_ID = 6;
 export const WATSONX_MODEL_ID = 1;
 
 export const MODEL_OPTIONS: ModelOption[] = [
@@ -9,14 +9,10 @@ export const MODEL_OPTIONS: ModelOption[] = [
   { id: 3, label: "Claude Fable 5" },
   { id: 4, label: "Kimi K2.6" },
   { id: 5, label: "DeepSeek Chat" },
-  { id: PROVIDED_MODEL_ID, label: "DeepSeek Flash (provided)" },
+  { id: DEFAULT_MODEL_ID, label: "DeepSeek Flash" },
   { id: 7, label: "OpenRouter Auto" },
 ];
 
-export function isProvidedModel(model_id: number): boolean {
-  return model_id === PROVIDED_MODEL_ID;
-}
-
-export function isFundedModel(model_id: number): boolean {
-  return model_id === PROVIDED_MODEL_ID || model_id === WATSONX_MODEL_ID;
+export function apiKeyPlaceholder(model_id: number): string {
+  return model_id === WATSONX_MODEL_ID ? "API key:project_id..." : "API key...";
 }

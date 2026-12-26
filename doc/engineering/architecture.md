@@ -84,9 +84,10 @@ The main agent is created once per connection (`createMainAgent`); a fresh
 sub-agent is created per task execution (category tools →
 `createSubAgentWithTools`), because each task is an isolated brief.
 
-Model 6 is **provided** and **web-only**: it is funded by the operator through
-`PROVIDED_MODEL_KEY`, the key is read server-side and never sent to clients, and
-`connect` refuses it for non-web clients.
+Every model (1–7) requires the client's own API key, collected via `/model` or
+`/key` and sent in the Socket.IO auth payload. Model 1 (watsonx) uses the
+combined format `apikey:project_id`; all other models use a plain key. The
+server rejects empty keys and never persists them beyond the session.
 
 ## Prompt handling and background execution
 

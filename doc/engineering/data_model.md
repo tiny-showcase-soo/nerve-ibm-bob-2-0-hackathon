@@ -101,7 +101,7 @@ Notes:
   serialized and debounced by 50 ms (`config_writer.ts`).
 - `main_agent_id` is validated against `MODEL_OPTIONS`; invalid → fallback `1`.
 - The web workspace stores the same shape in `localStorage`; its default model is
-  the provided model 6.
+  model 6 (DeepSeek Flash), which requires the user's API key.
 
 ## Wire DTOs (client side, `terminal/src/dto/wire.ts`)
 

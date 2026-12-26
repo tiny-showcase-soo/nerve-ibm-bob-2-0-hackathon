@@ -1,7 +1,7 @@
 import { saveAPIKeyForModel, saveMainAgentId, waitForWrites } from "../save/config_writer";
 import { user_data } from "../session/user_data";
 import { socket } from "../socket/client";
-import { isFundedModel, MODEL_OPTIONS } from "../systemconfig/model";
+import { MODEL_OPTIONS } from "../systemconfig/model";
 import { isCommand } from "./command_list";
 
 export function isModelCommand(input: string): boolean {
@@ -13,7 +13,6 @@ export function getModelLabel(model_id: number): string {
 }
 
 export function hasApiKeyForModel(model_id: number): boolean {
-  if (isFundedModel(model_id)) return true;
   if (!user_data) return false;
   return Boolean(user_data.api_keys[model_id]);
 }
