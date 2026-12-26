@@ -29,7 +29,7 @@ from gateway.state.prompt_queue import (
 )
 from gateway.state.runtime_state import exec_locks, sid_locks
 from model.main_agent import createMainAgent
-from model.model_client import PROVIDED_AGENT_ID, WATSONX_AGENT_ID, providedModelKey
+from model.model_client import WATSONX_AGENT_ID
 from storage.oci.session_folder import makeSessionFolder
 from storage.service import storage_service
 
@@ -65,27 +65,18 @@ async def connect(sid: str, environ: dict, auth: dict | None) -> None:
         return
 
     client_kind = str(auth.get("client_kind", "cli"))
-    is_provided = main_agent_id == PROVIDED_AGENT_ID
-    is_watsonx = main_agent_id == WATSONX_AGENT_ID
 
-    # The provided model is funded for the web demo only; the CLI must use its
-    # own key, so refuse it for any non-web client.
-    if is_provided and client_kind != "web":
-        logger.warning("[connect] rejected sid=%s (provided model is web-only)", sid)
-        await sio.emit("connection_status", False, to=sid)
-        return
-
-    if (not api_key and not is_provided and not is_watsonx) or main_agent_id not in range(1, 8):
+    if not api_key or main_agent_id not in range(1, 8):
         logger.warning("[connect] rejected sid=%s (bad auth)", sid)
         await sio.emit("connection_status", False, to=sid)
         return
 
-    try:
-        # The provided model is funded by the operator, so its key comes from the
-        # environment; clients that select it may send an empty key.
-        if is_provided:
-            api_key = providedModelKey()
+    if main_agent_id == WATSONX_AGENT_ID and ":" not in api_key:
+        logger.warning("[connect] rejected sid=%s (watsonx key must be apikey:project_id)", sid)
+        await sio.emit("connection_status", False, to=sid)
+        return
 
+    try:
         # Restore task graph — prefer new categories shape, fall back to legacy flat lists
         all_categories = normalizeCategories(auth.get("categories"))
         if not all_categories:

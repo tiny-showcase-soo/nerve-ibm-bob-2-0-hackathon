@@ -14,8 +14,8 @@ CLI starts
   connectSocket()                    socket.io auth = {api_keys, main_agent_id, client_kind, categories, history, api_key}
 backend connect handler
   connect_limiter.allow(client_ip)   per-IP connection throttle (30 / 60s)
-  validate api_key and main_agent_id (1..6); refuse provided (id 6) for non-web clients
-  provided client  → api_key = providedModelKey() from the environment
+  validate api_key and main_agent_id (1..7); require a non-empty key for every
+  model; watsonx (id 1) must be "apikey:project_id"
   normalizeCategories(auth.categories)          OR normalizeLegacyTasks(pending_task, running_task)
   splitCategories()                  terminal (done/failed/blocked) → completed; rest → pending
   cascadeBlocked()                   pre-block dependents of already-failed work

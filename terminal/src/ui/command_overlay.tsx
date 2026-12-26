@@ -2,6 +2,7 @@ import { PasswordInput, Select } from "@inkjs/ui";
 import type { CommandMode } from "../command/command_mode";
 import { CommandPickerBox, CommandPickerOverlay } from "../command/command_picker_box";
 import { buildModelSelectOptions } from "../command/model_options";
+import { apiKeyPlaceholder } from "../systemconfig/model";
 
 type CommandOverlayProps = {
   commandMode: CommandMode;
@@ -81,7 +82,10 @@ export function CommandOverlay({
           }
           width={screenWidth}
         >
-          <PasswordInput placeholder="API key..." onSubmit={onApiKeySubmit} />
+          <PasswordInput
+            placeholder={apiKeyPlaceholder(commandMode.modelId)}
+            onSubmit={onApiKeySubmit}
+          />
         </CommandPickerBox>
       </CommandPickerOverlay>
     );

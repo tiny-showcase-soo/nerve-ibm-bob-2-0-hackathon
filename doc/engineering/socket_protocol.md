@@ -9,8 +9,8 @@
 
 ```ts
 {
-  api_key: string,            // key for the selected main model (empty for the provided model)
-  main_agent_id: number,      // 1..6
+  api_key: string,            // key for the selected main model (required; watsonx uses "apikey:project_id")
+  main_agent_id: number,      // 1..7
   client_kind: "cli" | "web", // defaults to "cli"
   categories?: TaskCategory[],// current task graph (preferred)
   pending_task?: ...,         // legacy flat list (migrated server-side)
@@ -20,7 +20,7 @@
 ```
 
 On success the server emits `connection_status: true`; on any failure (bad/missing
-key, provided model requested by a non-web client, rate-limited connect,
+key, malformed watsonx credential, rate-limited connect,
 exception) it emits `connection_status: false`.
 
 ## Backend → client (listeners)

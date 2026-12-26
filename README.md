@@ -17,7 +17,7 @@ Most agents run a task list. nerve runs a graph that remembers.
 https://github.com/user-attachments/assets/5e848cae-b177-45a2-a6ba-77a151e5b8d1
 
 > **Try it in 30 seconds.** Open the [live web demo](https://includecctype.github.io/nerve-ibm-bob-2-0-hackathon/),
-> pick the provided model (6), and type **`/sample`**. Each scenario seeds a task graph, then
+> enter your API key for model 6 (DeepSeek Flash), and type **`/sample`**. Each scenario seeds a task graph, then
 > sends five follow-up prompts that **incrementally re-plan** it — work already running is never
 > interrupted.
 
@@ -150,12 +150,13 @@ just terminal  # CLI
 just web       # browser workspace
 ```
 
-Models are selected by id: **model 1 is IBM Granite on watsonx.ai**, models 2–5 are
-third-party providers, and model 7 is OpenRouter Auto. The web workspace also offers
-model 6 (DeepSeek Flash), funded by the operator via `PROVIDED_MODEL_KEY` and refused
-for non-web clients. Models 1 and 6 read their credentials from the server environment,
-so clients never handle those keys. In the CLI, `↑`/`↓` and `PageUp`/`PageDown` scroll
-the chat, `Ctrl+↑`/`Ctrl+↓` scroll the Tasks pane, and `Esc` clears the prompt.
+Models are selected by id: **model 1 is IBM Granite on watsonx.ai** (credential
+format `apikey:project_id`), models 2–5 are third-party providers, **model 6 is
+DeepSeek Flash**, and model 7 is OpenRouter Auto. Every model requires the
+user's own API key, entered via `/model` or `/key`; keys never leave the client
+except in the Socket.IO auth payload. In the CLI, `↑`/`↓` and
+`PageUp`/`PageDown` scroll the chat, `Ctrl+↑`/`Ctrl+↓` scroll the Tasks pane,
+and `Esc` clears the prompt.
 
 Setup details — environment variables, OCI storage, rate limits, and checks —
 live in [build_and_run](doc/engineering/build_and_run.md).
@@ -213,10 +214,11 @@ The rules for each server are committed, so the tooling is reproducible.
 
 The model layer is provider-agnostic — `backend/model/model_client.py` maps a
 model id to a provider. That map includes **IBM watsonx.ai**: model 1 runs IBM
-Granite on watsonx.ai, with credentials read from `WATSONX_API_KEY`,
-`WATSONX_PROJECT_ID`, and `WATSONX_URL`. Because the gateway builds its agents
-with LangChain, the same task graph, tools, scheduler, and prompt pipeline run
-unchanged on Granite. (IBM watsonx Orchestrate was out of scope for this build.)
+Granite on watsonx.ai, with the client-supplied credential formatted as
+`apikey:project_id` (the optional `WATSONX_URL` env var overrides the endpoint).
+Because the gateway builds its agents with LangChain, the same task graph, tools,
+scheduler, and prompt pipeline run unchanged on Granite. (IBM watsonx
+Orchestrate was out of scope for this build.)
 
 ## Business value
 

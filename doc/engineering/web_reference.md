@@ -40,8 +40,8 @@ The auth payload sets `client_kind: "web"` plus `main_agent_id`, `api_keys`,
 `categories`, `history`, and the selected `api_key`. `vite.config.ts` sets
 `envPrefix: ["VITE_", "NERVE_"]`, so both prefixes are inlined at build time.
 
-Web clients default to the **provided model** (id 6), which the backend funds via
-`PROVIDED_MODEL_KEY`; the key is never sent to the browser. A web visit also
+Web clients default to model 6 (DeepSeek Flash); every model requires the
+user's own API key entered via `/model` or `/key`. A web visit also
 receives a fresh OCI session folder over `storage_session`.
 
 ## Storage client
@@ -83,4 +83,5 @@ Upload `web/dist` to any static host. Make sure the backend's
 `WEB_ALLOWED_ORIGINS` includes the deployed origin.
 `.github/workflows/web-pages.yml` automates GitHub Pages: set the
 `NERVE_BACKEND_URL` repository variable and enable Pages with the "GitHub
-Actions" source.
+Actions" source (Settings → Pages → Build and deployment → Source) **before**
+the workflow runs — the deploy job fails with a 404 if Pages is not enabled.

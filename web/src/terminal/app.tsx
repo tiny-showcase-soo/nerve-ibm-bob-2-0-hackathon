@@ -42,7 +42,7 @@ import {
   onSubagentResponse,
   onTaskUpdate,
 } from "./socket/handler_registry";
-import { isFundedModel, MODEL_OPTIONS } from "./systemconfig/model";
+import { MODEL_OPTIONS, WATSONX_MODEL_ID } from "./systemconfig/model";
 import { ChatViewport } from "./ui/chat_viewport";
 import { CommandOverlay } from "./ui/command_overlay";
 import { QUESTION_PREFIX } from "./ui/display_entry";
@@ -341,11 +341,6 @@ export function App() {
     const model = MODEL_OPTIONS.find((m) => m.id === option.modelId);
     if (!model) return;
 
-    if (isFundedModel(model.id)) {
-      await finishModelSwitch(model.id, "");
-      return;
-    }
-
     if (hasApiKeyForModel(model.id)) {
       const existing_key = user_data?.api_keys[model.id];
       if (existing_key) {
@@ -366,14 +361,6 @@ export function App() {
     if (!option) return;
     const model = MODEL_OPTIONS.find((m) => m.id === option.modelId);
     if (!model) return;
-    if (isFundedModel(model.id)) {
-      appendSystemNote(`${model.label} is funded by the operator and needs no API key`);
-      setCommandMode({ type: "none" });
-      setInputValue("");
-      setSelectedIdx(0);
-      setInputKey((prev) => prev + 1);
-      return;
-    }
     setCommandMode({
       type: "enter_api_key",
       modelId: model.id,
@@ -389,6 +376,11 @@ export function App() {
       appendSystemNote(
         `API key cannot be empty. Try ${command_mode.flow === "key" ? "/key" : "/model"} again.`,
       );
+      setCommandMode({ type: "none" });
+      return;
+    }
+    if (command_mode.modelId === WATSONX_MODEL_ID && !trimmed.includes(":")) {
+      appendSystemNote('watsonx credentials must use the format "apikey:project_id".');
       setCommandMode({ type: "none" });
       return;
     }
