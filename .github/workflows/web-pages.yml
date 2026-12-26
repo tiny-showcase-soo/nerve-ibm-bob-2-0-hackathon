@@ -39,7 +39,10 @@ jobs:
       - run: pnpm build
         env:
           NERVE_BACKEND_URL: ${{ vars.NERVE_BACKEND_URL }}
-      - uses: actions/configure-pages@v5
+      # configure-pages is intentionally omitted: its outputs are unused and it
+      # 404s unless Pages is already enabled with the "GitHub Actions" source
+      # (Settings → Pages). upload + deploy work without it for a relative-path
+      # Vite build.
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
